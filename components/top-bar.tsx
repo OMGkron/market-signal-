@@ -31,19 +31,27 @@ export function TopBar({ user, sources, active, total, home = false }: {
 
       <div className="order-last flex w-full min-w-0 items-center gap-2 lg:order-none lg:mx-auto lg:w-auto">
         {total !== null && (
-          <span title="Sinyal yang tampil" className="grid h-10 min-w-12 shrink-0 place-items-center rounded-2xl border border-stroke bg-surface px-3 text-sm font-semibold">
+          <span title="Sinyal yang tampil" className="hidden h-10 min-w-12 shrink-0 place-items-center rounded-2xl border border-stroke bg-surface px-3 text-sm font-semibold lg:grid">
             {total}
           </span>
         )}
-        <nav aria-label="Sumber sinyal" className="min-w-0 overflow-x-auto rounded-full bg-night p-1.5 [scrollbar-width:none]">
-          <ul className="flex w-max items-center gap-1">
+        {/* Layar kecil: menu dilipat jadi beberapa baris ringkas agar semua sumber terlihat.
+            Layar lebar: satu baris (digeser ke samping bila tidak muat). */}
+        <nav aria-label="Sumber sinyal"
+          className="min-w-0 flex-1 rounded-3xl bg-night p-1.5 lg:flex-none lg:overflow-x-auto lg:rounded-full lg:[scrollbar-width:none]">
+          <ul className="flex flex-wrap items-center gap-1 lg:w-max lg:flex-nowrap">
+            {total !== null && (
+              <li title="Sinyal yang tampil" className="grid h-7 min-w-8 place-items-center rounded-full bg-white/10 px-2 text-xs font-semibold text-white lg:hidden">
+                {total}
+              </li>
+            )}
             {menu.map((s) => {
               const on = s.code === active;
               return (
-                <li key={s.code || "semua"}>
+                <li key={s.code || "semua"} className="grow lg:grow-0">
                   <Link
                     href={s.code ? `/?sumber=${encodeURIComponent(s.code)}` : "/"} aria-current={on ? "page" : undefined}
-                    className={`flex items-center gap-1 whitespace-nowrap rounded-full px-4 py-2 text-[0.8rem] font-medium transition ${
+                    className={`flex h-7 items-center justify-center gap-1 whitespace-nowrap rounded-full px-2.5 text-xs font-medium transition lg:h-auto lg:px-4 lg:py-2 lg:text-[0.8rem] ${
                       on ? "bg-iris text-white" : "text-white/80 hover:text-white"
                     }`}
                   >
