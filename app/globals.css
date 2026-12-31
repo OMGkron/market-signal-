@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Tema dipasang di <html data-theme="…"> oleh skrip di app/layout.tsx. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --color-ink: #17263a;
+  --color-slate: #55657a;
+
+  /* Tampilan bergaya dasbor (ungu dan gelap) */
+  --color-canvas: #eceef5;
+  --color-iris: #6656f5;
+  --color-iris-deep: #4b3fd1;
+  --color-iris-soft: #ebe9fe;
+  --color-night: #1c1d2a;
+  --color-night-2: #2a2b3a;
+  --color-stroke: #e6e8ef;
+  --color-surface: #ffffff;      /* kartu, isian, dan tombol */
+  --color-mute: #f5f5fa;         /* latar redup di atas surface */
+  --color-accent: #6656f5;       /* ungu untuk teks dan ikon; bg-iris untuk latar */
+  --color-accent-deep: #4b3fd1;
+}
+
+:root { color-scheme: light; }
+
+/* Mode gelap cukup mengganti nilai warna; night tetap gelap di kedua mode. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #e9eaf2;
+  --color-slate: #a3a9bb;
+  --color-canvas: #0d0e14;
+  --color-surface: #171822;
+  --color-mute: #20212d;
+  --color-stroke: #303243;
+  --color-iris-soft: #2a2750;
+  --color-accent: #a79dff;
+  --color-accent-deep: #c6c0ff;
+  --color-night: #232433;
+  --color-night-2: #303145;
+}
+
+@layer base {
+  body { @apply bg-canvas font-sans text-ink antialiased; }
+  :focus-visible { outline: 2px solid var(--color-iris); outline-offset: 2px; }
+}
